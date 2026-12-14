@@ -184,16 +184,6 @@ export function NetboxProxboxContent({
             VM & container SSH secrets with netbox-openbao — architecture diagrams
           </span>
         </Link>
-        <Link
-          href="/netbox-rpc/integrations"
-          className="block border border-border bg-surface p-4 text-sm group hover:border-accent transition-colors"
-        >
-          <span className="text-muted">see also</span>
-          <span className="text-accent ml-2">›</span>
-          <span className="text-accent-2 group-hover:text-accent ml-2">
-            netbox-rpc cross-plugin integrations — audited service procedures
-          </span>
-        </Link>
       </div>
     </div>
   );

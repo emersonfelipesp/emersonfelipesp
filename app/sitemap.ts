@@ -101,14 +101,6 @@ function specialProjectRoutes(
       priority: 0.82,
     });
   }
-  if (project.slug === "netbox-rpc") {
-    routes.push({
-      url: absolute("/netbox-rpc/integrations"),
-      lastModified: projectModified ?? new Date(),
-      changeFrequency: "monthly",
-      priority: 0.82,
-    });
-  }
 
   return routes;
 }

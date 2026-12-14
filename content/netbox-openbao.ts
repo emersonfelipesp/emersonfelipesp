@@ -21,7 +21,7 @@ export const netboxOpenbao = {
     "Staged rotation: write candidate alongside live version, promote on decision",
     "Per-tier AppRoles bound blast radius; optional broker mode keeps vault credentials off the NetBox host",
     "HashiCorp Vault supported as an alternative backend on the same wire contract",
-    "Quick-add SSH password flow; broker mode and netbox-rpc integrate without a proprietary credential mirror",
+    "Quick-add SSH password flow; broker mode integrates without a proprietary credential mirror",
   ],
   howItWorks: {
     title: "how it works",
@@ -59,12 +59,6 @@ export const netboxOpenbao = {
         href: "https://github.com/emersonfelipesp/netbox-openbao-broker",
         description:
           "Optional sidecar that holds the AppRole. NetBox authenticates with a client certificate; audit log sits outside NetBox's blast radius.",
-      },
-      {
-        name: "netbox-rpc",
-        href: "https://emersonfelipesp.com/netbox-rpc",
-        description:
-          "OpenBao host operations and companion automation dispatch through audited RPC procedures — see the cross-plugin architecture page.",
       },
       {
         name: "netbox-sdk / nbx",

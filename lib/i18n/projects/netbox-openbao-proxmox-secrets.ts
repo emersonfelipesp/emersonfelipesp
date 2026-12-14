@@ -12,7 +12,7 @@ export const PROXBOX_OPENBAO_SECRETS_PT_BR = {
       "Sync de inventário e armazenamento de segredos são trilhos separados — falha de job proxbox não deve rotacionar ou vazar credenciais, e um reveal não dispara chamada à API Proxmox.",
       "Proxbox nunca escreve no OpenBao; netbox-openbao nunca consulta a API Proxmox para descoberta de VMs.",
       "Quick-add SSH na página da VM é o handoff usual: proxbox fornece o objeto; o operador (ou automação com RBAC NetBox) grava o material de login em uma transação atômica.",
-      "Modo broker mantém material AppRole no netbox-openbao-broker; netbox-rpc cataloga procedures auditadas que resolvem credenciais pelo mesmo contrato de reveal do openbao.",
+      "Modo broker mantém material AppRole no netbox-openbao-broker; todos os consumidores resolvem credenciais pelo mesmo contrato de reveal do openbao.",
     ],
   },
   boundary: {
@@ -88,7 +88,7 @@ export const PROXBOX_OPENBAO_SECRETS_PT_BR = {
       caption: "Material só sai via POST reveal auditado",
       nodes: {
         consumer:
-          "Operador, nbx CLI, ou dispatch netbox-rpc — precisa de login SSH para a VM/container.",
+          "Operador ou nbx CLI — precisa de login SSH para a VM/container.",
         revealApi:
           "POST /api/plugins/openbao/credentials/{id}/reveal/ — permissão reveal_credential, JSON-only, no-store.",
         openbaoRead:
@@ -103,21 +103,17 @@ export const PROXBOX_OPENBAO_SECRETS_PT_BR = {
       },
     },
     stack: {
-      heading: "Stack OpenBao, broker e RPC",
+      heading: "Stack OpenBao e broker",
       caption: "Armazenamento open-source e acesso auditado a hosts",
       nodes: {
         consumer:
-          "Operador ou nbx — reveal humano ou dispatch de procedure via RBAC NetBox.",
+          "Operador ou nbx — reveal humano via RBAC NetBox.",
         openbaoPlugin:
           "netbox-openbao — inventário Credential, API reveal, writes OpenBao via services.py.",
-        rpcPlugin:
-          "netbox-rpc — catálogo auditado de procedures, aprovações, histórico de execução.",
         broker:
           "netbox-openbao-broker (opcional) — sidecar mTLS com AppRole; credenciais do vault nunca no host NetBox.",
         openbaoKv:
           "OpenBao KV v2 — único repositório de senhas, chaves e tokens.",
-        rpcBackend:
-          "netbox-rpc-backend — executor SSH de argv fixo; resolve material via reveal openbao.",
         target:
           "Device ou VirtualMachine — sessão SSH usando inventário proxbox para reachability.",
       },
@@ -125,7 +121,6 @@ export const PROXBOX_OPENBAO_SECRETS_PT_BR = {
         plugins: "plugins NetBox",
         toBroker: "modo broker",
         toVault: "AppRole direto",
-        dispatch: "procedure aprovada",
         resolve: "POST reveal",
         ssh: "sessão SSH",
       },

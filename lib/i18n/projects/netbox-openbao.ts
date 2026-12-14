@@ -13,7 +13,7 @@ export const NETBOX_OPENBAO_PT_BR = {
     "Rotação em estágios: escreve candidato ao lado da versão live, promove na decisão",
     "AppRoles por tier limitam blast radius; modo broker opcional tira credenciais do vault do host NetBox",
     "HashiCorp Vault suportado como backend alternativo no mesmo contrato",
-    "Quick-add de senha SSH; modo broker e netbox-rpc integram sem mirror proprietário de credencial",
+    "Quick-add de senha SSH; modo broker integra sem mirror proprietário de credencial",
   ],
   howItWorks: {
     title: "como funciona",
@@ -49,14 +49,6 @@ export const NETBOX_OPENBAO_PT_BR = {
       {
         description:
           "Sidecar opcional que guarda o AppRole. NetBox autentica com certificado cliente; log de auditoria fica fora do blast radius do NetBox.",
-      },
-      {
-        description:
-          "Catálogo auditado de procedures no NetBox; SSH em hosts e manutenção OpenBao via netbox-rpc-backend.",
-      },
-      {
-        description:
-          "Executor SSH/CLI para procedures catalogadas; resolve credenciais de guest pela API reveal do openbao.",
       },
       {
         description:

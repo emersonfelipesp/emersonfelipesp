@@ -107,17 +107,6 @@ export function ProxboxOpenbaoSecretsContent({
           <p>
             <span className="text-accent">#</span>{" "}
             <a
-              href={p.links.stackDocs}
-              className="text-accent hover:underline"
-              target="_blank"
-              rel="noreferrer"
-            >
-              netbox-openbao docs/architecture/openbao-broker-rpc.md
-            </a>
-          </p>
-          <p>
-            <span className="text-accent">#</span>{" "}
-            <a
               href={p.links.architectureDocs}
               className="text-accent hover:underline"
               target="_blank"
@@ -179,16 +168,6 @@ export function ProxboxOpenbaoSecretsContent({
           <span className="text-accent ml-2">›</span>
           <span className="text-accent-2 group-hover:text-accent ml-2">
             {p.seeAlso.netboxProxbox}
-          </span>
-        </Link>
-        <Link
-          href="/netbox-rpc/integrations"
-          className="block border border-border bg-surface p-4 text-sm group hover:border-accent transition-colors"
-        >
-          <span className="text-muted">{p.seeAlso.label}</span>
-          <span className="text-accent ml-2">›</span>
-          <span className="text-accent-2 group-hover:text-accent ml-2">
-            netbox-rpc cross-plugin integrations — dispatch and credential lanes
           </span>
         </Link>
       </div>

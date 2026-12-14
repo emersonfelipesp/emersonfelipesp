@@ -54,12 +54,6 @@
       "fullName": "emersonfelipesp/netbox-openbao",
       "ok": true,
       "skipped": false
-    },
-    {
-      "slug": "netbox-rpc",
-      "fullName": "N-MultiCloud/netbox-rpc",
-      "ok": true,
-      "skipped": false
     }
   ]
 }

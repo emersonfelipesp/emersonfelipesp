@@ -288,7 +288,7 @@ function RevealDiagram({ d }: { d: DiagramCopy["reveal"] }) {
       </p>
       <div className="flex min-w-[48rem] flex-col items-center gap-1">
         <DiagramNode
-          name="operator · nbx · netbox-rpc"
+          name="operator · nbx"
           description={d.nodes.consumer}
         />
         <VerticalConnector primary={d.edges.request} />
@@ -333,41 +333,23 @@ function StackDiagram({ d }: { d: DiagramCopy["stack"] }) {
           description={d.nodes.consumer}
         />
         <VerticalConnector primary={d.edges.plugins} />
-        <div className="grid w-full max-w-2xl grid-cols-2 gap-x-4 gap-y-2 justify-items-center">
-          <DiagramNode
-            name="netbox-openbao"
-            meta="plugin"
-            description={d.nodes.openbaoPlugin}
-            href="/netbox-openbao"
-            featured
-          />
-          <DiagramNode
-            name="netbox-rpc"
-            meta="plugin"
-            description={d.nodes.rpcPlugin}
-            highlight
-          />
-        </div>
-        <SplitConnector
-          leftPrimary={d.edges.toBroker}
-          leftSecondary={d.edges.toVault}
-          rightPrimary={d.edges.dispatch}
-          rightSecondary="catalog"
+        <DiagramNode
+          name="netbox-openbao"
+          meta="plugin"
+          description={d.nodes.openbaoPlugin}
+          href="/netbox-openbao"
+          featured
         />
-        <div className="grid w-full max-w-2xl grid-cols-2 gap-x-4 gap-y-2 justify-items-center">
-          <DiagramNode
-            name="netbox-openbao-broker"
-            meta="optional"
-            description={d.nodes.broker}
-            highlight
-          />
-          <DiagramNode
-            name="netbox-rpc-backend"
-            meta="executor"
-            description={d.nodes.rpcBackend}
-            highlight
-          />
-        </div>
+        <VerticalConnector
+          primary={d.edges.toBroker}
+          secondary={d.edges.toVault}
+        />
+        <DiagramNode
+          name="netbox-openbao-broker"
+          meta="optional"
+          description={d.nodes.broker}
+          highlight
+        />
         <VerticalConnector primary={d.edges.resolve} />
         <DiagramNode
           name="OpenBao KV v2"

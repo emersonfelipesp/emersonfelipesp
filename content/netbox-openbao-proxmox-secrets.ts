@@ -39,7 +39,7 @@ export const proxboxOpenbaoSecrets = {
       "Inventory sync and secret storage are separate lanes — a proxbox job failure must not rotate or leak credentials, and a reveal must not trigger a Proxmox API call.",
       "Proxbox never writes to OpenBao; netbox-openbao never queries the Proxmox API for VM discovery.",
       "Quick-add SSH on a VM page is the usual handoff: proxbox supplies the object; the operator (or automation with NetBox RBAC) stores the login material in one atomic transaction.",
-      "Broker mode keeps AppRole material on netbox-openbao-broker; netbox-rpc catalogs audited host procedures that resolve credentials through the same openbao reveal contract.",
+      "Broker mode keeps AppRole material on netbox-openbao-broker; every consumer resolves credentials through the same openbao reveal contract.",
     ],
   },
   boundary: {
@@ -64,8 +64,6 @@ export const proxboxOpenbaoSecrets = {
     proxboxApi: "/proxbox-api",
     quickAddDocs:
       "https://github.com/emersonfelipesp/netbox-openbao/blob/main/docs/quick-add-ssh.md",
-    stackDocs:
-      "https://github.com/emersonfelipesp/netbox-openbao/blob/main/docs/architecture/openbao-broker-rpc.md",
     architectureDocs:
       "https://github.com/emersonfelipesp/netbox-openbao/blob/main/docs/architecture/proxmox-vm-secrets.md",
     proxboxCompanionDocs:
@@ -119,7 +117,7 @@ export const proxboxOpenbaoSecrets = {
       caption: "Material leaves only through audited POST reveal",
       nodes: {
         consumer:
-          "Operator, nbx CLI, or netbox-rpc dispatch — needs SSH login for the VM/container.",
+          "Operator or nbx CLI — needs SSH login for the VM/container.",
         revealApi:
           "POST /api/plugins/openbao/credentials/{id}/reveal/ — reveal_credential permission, JSON-only, no-store.",
         openbaoRead:
@@ -134,21 +132,17 @@ export const proxboxOpenbaoSecrets = {
       },
     },
     stack: {
-      heading: "OpenBao, broker, and RPC stack",
+      heading: "OpenBao and broker stack",
       caption: "Open-source secret storage and audited host access",
       nodes: {
         consumer:
-          "Operator or nbx — human reveal or procedure dispatch through NetBox RBAC.",
+          "Operator or nbx — human reveal through NetBox RBAC.",
         openbaoPlugin:
           "netbox-openbao — Credential inventory, reveal API, OpenBao writes through services.py.",
-        rpcPlugin:
-          "netbox-rpc — audited procedure catalog, approvals, execution history in NetBox.",
         broker:
           "netbox-openbao-broker (optional) — mTLS sidecar holding AppRole; vault credentials never on the NetBox host.",
         openbaoKv:
           "OpenBao KV v2 — sole store for passwords, keys, and tokens.",
-        rpcBackend:
-          "netbox-rpc-backend — fixed-argv SSH executor; resolves material via openbao reveal, never ad-hoc shell.",
         target:
           "Device or VirtualMachine — SSH session using proxbox inventory for reachability.",
       },
@@ -156,7 +150,6 @@ export const proxboxOpenbaoSecrets = {
         plugins: "NetBox plugins",
         toBroker: "broker mode",
         toVault: "direct AppRole",
-        dispatch: "approved procedure",
         resolve: "POST reveal",
         ssh: "SSH session",
       },

@@ -57,9 +57,12 @@ test("direct framework and security overrides use reviewed floors", () => {
     "deepmerge-ts": "^8.0.1",
     axios: "^1.20.0",
     "source-map-js": "^1.2.2",
-    dompurify: "^3.4.17",
+    dompurify: "^3.5.0",
     "follow-redirects": "^1.16.2",
     zod: "^4.6.6",
+    "cross-spawn": "^7.1.1",
+    effect: "^3.22.1",
+    ws: "^8.23.0",
   });
 });
 
@@ -74,7 +77,10 @@ test("the lock contains no package below a reviewed security floor", () => {
     ["deepmerge-ts", "8.0.1"],
     ["axios", "1.20.0"],
     ["source-map-js", "1.2.2"],
-    ["dompurify", "3.4.17"],
+    ["dompurify", "3.5.0"],
+    ["cross-spawn", "7.1.1"],
+    ["effect", "3.22.1"],
+    ["ws", "8.23.0"],
     ["follow-redirects", "1.16.2"],
     ["zod", "4.6.6"],
   ]);
